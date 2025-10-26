@@ -103,6 +103,7 @@ export default function HomeScreen() {
   const handleAddClip = () => {
     if (newClipText.trim()) {
       const category = newClipCategory.trim();
+      // Only pass category if it's not empty
       addClip(newClipText.trim(), category || undefined);
       setNewClipText('');
       setNewClipCategory('');
@@ -140,12 +141,12 @@ export default function HomeScreen() {
       <Card.Content>
         <View style={styles.clipHeader}>
           <View style={styles.clipInfo}>
-            {item.category && (
+            {item.category && item.category.trim() && (
               <Chip
                 mode="outlined"
                 compact
-                style={styles.categoryChip}
-                textStyle={styles.categoryText}
+                style={[styles.categoryChip, { backgroundColor: theme.colors.primaryContainer }]}
+                textStyle={[styles.categoryText, { color: theme.colors.onPrimaryContainer }]}
               >
                 {item.category}
               </Chip>
@@ -366,10 +367,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   categoryChip: {
-    height: 24,
+    height: 28,
+    marginRight: 8,
   },
   categoryText: {
-    fontSize: 12,
+    fontSize: 11,
+    fontWeight: '500',
   },
   clipText: {
     lineHeight: 20,

@@ -40,7 +40,8 @@
         {
           "iCloudContainerEnvironment": "Production"
         }
-      ]
+      ],
+      "expo-background-task"
     ],
     "extra": {
       "router": {
